@@ -1,5 +1,5 @@
 /* Wetter Service Worker: App startet auch offline; Wetterdaten selbst merkt sich app.js. */
-const APP = 'wetter-app-v3';
+const APP = 'wetter-app-v4';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
