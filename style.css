@@ -16,14 +16,14 @@ body {
   transition: background .5s var(--ease);
 }
 /* Hintergrund je nach Wetter: eigene Farbverläufe, dunkel genug für weiße Schrift */
-.bg-clear-day   { background: linear-gradient(180deg, #1c5aa6, #3f86d1); }
-.bg-clear-night { background: linear-gradient(180deg, #0b1230, #23305e); }
-.bg-cloudy      { background: linear-gradient(180deg, #46566b, #6f8196); }
-.bg-cloudy-night{ background: linear-gradient(180deg, #1b2230, #39455a); }
-.bg-rain        { background: linear-gradient(180deg, #2d3d52, #50637b); }
-.bg-snow        { background: linear-gradient(180deg, #5c6f87, #8597ad); }
-.bg-storm       { background: linear-gradient(180deg, #1e1b2e, #433d5c); }
-.bg-fog         { background: linear-gradient(180deg, #5d656e, #858d96); }
+.bg-clear-day   { background: linear-gradient(180deg, #2468c8, #5a9de6); }
+.bg-clear-night { background: linear-gradient(180deg, #0d1d44, #22407c); }
+.bg-cloudy      { background: linear-gradient(180deg, #2f62a0, #5889c0); }
+.bg-cloudy-night{ background: linear-gradient(180deg, #13284e, #2d4a7a); }
+.bg-rain        { background: linear-gradient(180deg, #25507f, #4a76a6); }
+.bg-snow        { background: linear-gradient(180deg, #4f7fb6, #84abd6); }
+.bg-storm       { background: linear-gradient(180deg, #1a2550, #364884); }
+.bg-fog         { background: linear-gradient(180deg, #46699a, #7596bf); }
 
 .bar {
   position: sticky; top: 0; z-index: 5;
