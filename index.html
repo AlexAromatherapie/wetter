@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wetter</title>
+<meta name="description" content="Genaues Wetter mit Daten des Deutschen Wetterdienstes.">
+<meta name="theme-color" content="#1f4f8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wetter">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cloudy">
+<header class="bar">
+  <button id="gpsBtn" class="round" aria-label="Meinen Standort verwenden">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+  <button id="searchBtn" class="round" aria-label="Ort suchen">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<main id="app" aria-live="polite">
+  <p class="status">Lade Wetter …</p>
+</main>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Ort suchen">
+    <div class="sheet-head">
+      <input id="q" type="search" placeholder="Stadt oder Ort" autocomplete="off" enterkeyhint="search">
+      <button id="closeBtn" class="text-btn">Fertig</button>
+    </div>
+    <ul id="results" class="results"></ul>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
