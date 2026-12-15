@@ -39,7 +39,8 @@ body {
 }
 .round:active, .row-btn:active, .chip:active { transform: scale(.94); }
 .bar { align-items: center; gap: 8px; }
-.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.round { flex: 0 0 auto; }
+.chips { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
   flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 0;
