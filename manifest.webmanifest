@@ -1,0 +1,17 @@
+{
+  "name": "Wetter",
+  "short_name": "Wetter",
+  "description": "Genaues Wetter mit Daten des Deutschen Wetterdienstes.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f4f8a",
+  "theme_color": "#1f4f8a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
