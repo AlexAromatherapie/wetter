@@ -37,7 +37,17 @@ body {
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   transition: transform .12s var(--ease);
 }
-.round:active, .row-btn:active { transform: scale(.94); }
+.round:active, .row-btn:active, .chip:active { transform: scale(.94); }
+.bar { align-items: center; gap: 8px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 0;
+  background: var(--card); color: #fff; font-family: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  transition: transform .12s var(--ease), background .2s var(--ease);
+}
+.chip[aria-pressed="true"] { background: #fff; color: #1c2a3d; }
 button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 main { overflow-x: clip;
