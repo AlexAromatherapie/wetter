@@ -5,6 +5,9 @@ const PLACES = [
   { name: 'Derichsweiler', lat: 50.786, lon: 6.523 },
   { name: 'Düren', lat: 50.803, lon: 6.483 },
   { name: 'Kreuzau', lat: 50.747, lon: 6.491 },
+  { name: 'Hürtgenwald', lat: 50.716, lon: 6.363 },
+  { name: 'Köln', lat: 50.938, lon: 6.960 },
+  { name: 'Aachen', lat: 50.776, lon: 6.084 },
 ];
 const DEFAULT = PLACES[0];
 const REFRESH_MS = 10 * 60 * 1000;
@@ -178,6 +181,7 @@ async function refresh(force = false) {
       getJSON(url),
       getJSON(`https://api.brightsky.dev/alerts?lat=${lat}&lon=${lon}`).catch(() => null), // nur Deutschland; Fehler sind kein Grund abzubrechen
     ]);
+    if (place.gps && al?.location?.name_short) { place.name = al.location.name_short; save('place', place); }
     const stamp = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
     const alerts = al?.alerts || [];
     lastLoad = Date.now();
@@ -192,7 +196,17 @@ async function refresh(force = false) {
 
 function setPlace(p) { place = p; save('place', p); renderChips(); refresh(true); }
 
-/* Feste Orte zum Antippen (GPS geht als Home-Bildschirm-App auf dem iPhone nicht) */
+/* Standort per GPS (der Ortsname kommt später von der DWD-Warnzelle) */
+$('#gpsBtn').onclick = () => {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(
+    (pos) => setPlace({ name: 'Mein Standort', lat: +pos.coords.latitude.toFixed(3), lon: +pos.coords.longitude.toFixed(3), gps: true }),
+    () => alert('Standort nicht verfügbar. Bitte oben einen Ort antippen.'),
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
+  );
+};
+
+/* Feste Orte zum Antippen */
 function renderChips() {
   $('#places').innerHTML = PLACES.map((p, i) =>
     `<button class="chip" data-i="${i}" aria-pressed="${p.lat === place.lat && p.lon === place.lon}">${esc(p.name)}</button>`).join('');
