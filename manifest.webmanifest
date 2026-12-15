@@ -1,6 +1,6 @@
 {
-  "name": "Wetter",
-  "short_name": "Wetter",
+  "name": "Wetter Alex",
+  "short_name": "Wetter Alex",
   "description": "Genaues Wetter mit Daten des Deutschen Wetterdienstes.",
   "lang": "de",
   "start_url": "./",
